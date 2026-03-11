@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:/Users/cong.chu/Documents/Project/AI agent/aigent-support\" && for dir in skills agents workflows planner orchestrator memory context policies templates artifacts prompts tools; do\n  test -f \".ai/$dir/README.md\" && echo \"OK: .ai/$dir/README.md\" || echo \"MISSING: .ai/$dir/README.md\"\ndone)"
+    ]
+  }
+}
