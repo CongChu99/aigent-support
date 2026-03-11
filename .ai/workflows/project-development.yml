@@ -45,6 +45,9 @@ steps:
     skill: coding
     description: Write code following the approved plan
     depends_on: [planning]
+    pre_check:
+      agent: governance-agent
+      checkpoint: pre-implementation
     success_criteria: Code written to src/, builds without errors
     max_retries: 3
     timeout_minutes: 120
@@ -63,6 +66,9 @@ steps:
     skill: code-review
     description: Review code quality, security, and correctness
     depends_on: [testing]
+    pre_check:
+      agent: governance-agent
+      checkpoint: pre-review
     success_criteria: Review complete, all blocking issues resolved
     max_retries: 2
     timeout_minutes: 60
@@ -72,6 +78,9 @@ steps:
     skill: workflow-dispatch
     description: Confirm outputs, update memory, register artifacts, write release notes
     depends_on: [review]
+    pre_check:
+      agent: governance-agent
+      checkpoint: pre-release
     success_criteria: Artifacts registered, memory updated, release notes written
     max_retries: 1
     timeout_minutes: 30
