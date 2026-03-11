@@ -19,6 +19,7 @@
 | tester-agent | agents/tester-agent.md | Testing and verification |
 | reviewer-agent | agents/reviewer-agent.md | Code and spec review |
 | orchestrator-agent | agents/orchestrator-agent.md | Workflow coordination |
+| governance-agent | agents/governance-agent.md | Tiered governance enforcement |
 
 ## Workflows
 
@@ -53,3 +54,14 @@
 | Name | File | Description |
 |------|------|-------------|
 | example-tool | tools/example-tool.md | Demonstrates tool integration format |
+
+## Governance
+
+| Name | File | Tier | Purpose |
+|------|------|------|---------|
+| hard-gates | governance/hard-gates.md | Blocking | HG-001 to HG-005 blocking rules |
+| advisory-rules | governance/advisory-rules.md | Advisory | AR-001 to AR-005 advisory rules |
+| ai-safety-rules | governance/ai-safety-rules.md | Blocking | AS-001 to AS-005 AI behaviour rules |
+| dependency-rules | governance/dependency-rules.md | Blocking | Dependency flow enforcement |
+| large-codebase-rules | governance/large-codebase-rules.md | Advisory | Module size limits and split criteria |
+| refactor-policy | governance/refactor-policy.md | Advisory | Refactor window guidelines |
