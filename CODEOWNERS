@@ -1,0 +1,28 @@
+# CODEOWNERS
+# Format: <path-pattern> @<owner>
+# Paths are relative to the repository root.
+# See docs/guides/repository-architecture.md for ownership principles.
+# Keep in sync with .ai/context/ownership.md
+
+# Default — architects own anything not matched below
+*                           @team/architects
+
+# Applications
+/apps/web/                  @team/frontend
+/apps/mobile/               @team/frontend
+
+# Services — one domain per team
+/services/auth/             @team/backend
+/services/inventory/        @team/erp
+/services/billing/          @team/billing
+
+# Shared libraries — architect review required
+/libs/                      @team/architects
+
+# AI framework — architect review required
+/.ai/                       @team/architects
+/docs/architecture/         @team/architects
+
+# Governance — architect sign-off mandatory (change triggers HG-002)
+/.ai/governance/            @team/architects
+/CODEOWNERS                 @team/architects
