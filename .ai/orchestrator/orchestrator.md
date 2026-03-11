@@ -44,6 +44,26 @@ Do not advance until the human confirms.
 For each step (in dependency order):
 
 1. Announce: `▶ Step N: <description> → <agent> using <skill>`
+
+### Pre-check Protocol (v2)
+
+If a step defines a `pre_check` field, execute this before invoking the main agent:
+
+1. Invoke the governance-agent with the checkpoint name from `pre_check.checkpoint`
+2. Handle the governance-agent's response:
+
+| Governance result | Action |
+|------------------|--------|
+| PASS | Proceed to invoke the step's main agent |
+| ADVISORY | Log warnings in state block, proceed to main agent |
+| HARD GATE | Do NOT invoke main agent. Surface violation to human. |
+
+For HARD GATE results:
+- Display the full governance report
+- Pause the workflow
+- Wait for human to resolve the violation
+- Re-run the pre_check before retrying the step
+
 2. Invoke the agent with its skill
 3. Validate output against `success_criteria`
 4. If validation fails → see Failure Handling below
