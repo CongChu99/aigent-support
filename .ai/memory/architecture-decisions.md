@@ -23,3 +23,9 @@
 
 ---
 <!-- Append new ADRs below using the format above -->
+
+## ADR-001: Domain-driven module organization — accepted 2026-03-11
+All application code organized by business domain (services/inventory/, services/auth/).
+Replaces technical layer organization (models/, controllers/, services/ at root).
+Enforces HG-002 (cross-domain changes) and AS-003 (one domain per step).
+See: docs/architecture/adr/ADR-001-domain-driven-organization.md
