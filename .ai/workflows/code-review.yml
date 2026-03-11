@@ -1,0 +1,29 @@
+name: code-review
+description: Review code, collect feedback, and resolve issues
+version: 1.0.0
+tags: [review, quality]
+owner: team
+
+steps:
+  - id: review
+    agent: reviewer-agent
+    skill: code-review
+    description: Review code against spec, plan, and policies
+    success_criteria: Review document written to docs/specs/
+    max_retries: 1
+
+  - id: resolve
+    agent: coder-agent
+    skill: coding
+    description: Address blocking issues from the review
+    depends_on: [review]
+    success_criteria: All blocking issues from review resolved
+    max_retries: 3
+
+  - id: verify
+    agent: tester-agent
+    skill: testing
+    description: Verify fixes and confirm no regressions
+    depends_on: [resolve]
+    success_criteria: All tests pass
+    max_retries: 2

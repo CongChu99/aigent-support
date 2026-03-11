@@ -1,0 +1,50 @@
+name: feature-development
+description: Development lifecycle for a single feature
+version: 1.0.0
+tags: [feature]
+owner: team
+
+steps:
+  - id: brainstorm
+    agent: architect-agent
+    skill: brainstorming
+    description: Clarify feature requirements and explore approaches
+    success_criteria: Approach selected with human approval
+
+  - id: specification
+    agent: architect-agent
+    skill: spec-generation
+    description: Produce feature specification document
+    depends_on: [brainstorm]
+    success_criteria: Spec written to docs/specs/ and approved
+
+  - id: planning
+    agent: architect-agent
+    skill: writing-plans
+    description: Create implementation plan for the feature
+    depends_on: [specification]
+    success_criteria: Plan written to docs/plans/ and approved
+
+  - id: implementation
+    agent: coder-agent
+    skill: coding
+    description: Implement the feature following the plan
+    depends_on: [planning]
+    success_criteria: Code written to src/, builds without errors
+    max_retries: 3
+
+  - id: testing
+    agent: tester-agent
+    skill: testing
+    description: Verify the feature against specification
+    depends_on: [implementation]
+    success_criteria: All tests pass, 80% coverage minimum
+    max_retries: 3
+
+  - id: review
+    agent: reviewer-agent
+    skill: code-review
+    description: Review feature code and outputs
+    depends_on: [testing]
+    success_criteria: Review complete, blocking issues resolved
+    max_retries: 2

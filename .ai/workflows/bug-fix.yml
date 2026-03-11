@@ -1,0 +1,44 @@
+name: bug-fix
+description: Research, fix, and verify a bug
+version: 1.0.0
+tags: [bug, fix]
+owner: team
+
+steps:
+  - id: research
+    agent: research-agent
+    skill: research
+    description: Understand the bug, its cause, and its impact
+    success_criteria: Bug summary and root cause written to docs/specs/
+    max_retries: 2
+
+  - id: planning
+    agent: architect-agent
+    skill: writing-plans
+    description: Plan the fix
+    depends_on: [research]
+    success_criteria: Fix plan written to docs/plans/ and approved
+
+  - id: fix
+    agent: coder-agent
+    skill: coding
+    description: Implement the fix following the plan
+    depends_on: [planning]
+    success_criteria: Fix implemented, original failing case no longer fails
+    max_retries: 3
+
+  - id: testing
+    agent: tester-agent
+    skill: testing
+    description: Verify the fix and check for regressions
+    depends_on: [fix]
+    success_criteria: All tests pass including regression test for the bug
+    max_retries: 3
+
+  - id: review
+    agent: reviewer-agent
+    skill: code-review
+    description: Review the fix
+    depends_on: [testing]
+    success_criteria: Review complete, fix confirmed correct
+    max_retries: 2

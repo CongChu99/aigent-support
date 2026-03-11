@@ -1,0 +1,24 @@
+# Example workflow — delete or replace when starting a real project
+name: example-workflow
+description: Demonstrates the workflow file format
+version: 1.0.0
+tags: [example]
+owner: team
+
+steps:
+  - id: first-step
+    agent: example-agent
+    skill: example-skill
+    description: What this step does
+    success_criteria: Measurable output condition
+    max_retries: 2
+    timeout_minutes: 30
+
+  - id: second-step
+    agent: example-agent
+    skill: example-skill
+    description: What this step does
+    depends_on: [first-step]
+    success_criteria: Measurable output condition
+    max_retries: 2
+    timeout_minutes: 30

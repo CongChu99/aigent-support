@@ -1,0 +1,77 @@
+name: project-development
+description: Full AI development lifecycle from idea to release
+version: 1.0.0
+tags: [primary, lifecycle]
+owner: team
+
+steps:
+  - id: research
+    agent: research-agent
+    skill: research
+    description: Gather background knowledge and prior art
+    success_criteria: Research summary written to docs/specs/
+    max_retries: 2
+    timeout_minutes: 30
+
+  - id: brainstorm
+    agent: architect-agent
+    skill: brainstorming
+    description: Clarify requirements and explore approaches
+    depends_on: [research]
+    success_criteria: Approaches proposed and one selected with human approval
+    max_retries: 1
+    timeout_minutes: 60
+
+  - id: specification
+    agent: architect-agent
+    skill: spec-generation
+    description: Produce a formal specification document
+    depends_on: [brainstorm]
+    success_criteria: Spec document written to docs/specs/ and approved
+    max_retries: 2
+    timeout_minutes: 60
+
+  - id: planning
+    agent: architect-agent
+    skill: writing-plans
+    description: Create step-by-step implementation plan
+    depends_on: [specification]
+    success_criteria: Plan document written to docs/plans/ and approved
+    max_retries: 2
+    timeout_minutes: 60
+
+  - id: implementation
+    agent: coder-agent
+    skill: coding
+    description: Write code following the approved plan
+    depends_on: [planning]
+    success_criteria: Code written to src/, builds without errors
+    max_retries: 3
+    timeout_minutes: 120
+
+  - id: testing
+    agent: tester-agent
+    skill: testing
+    description: Verify implementation against specification
+    depends_on: [implementation]
+    success_criteria: All tests pass, coverage meets policy threshold (80%)
+    max_retries: 3
+    timeout_minutes: 60
+
+  - id: review
+    agent: reviewer-agent
+    skill: code-review
+    description: Review code quality, security, and correctness
+    depends_on: [testing]
+    success_criteria: Review complete, all blocking issues resolved
+    max_retries: 2
+    timeout_minutes: 60
+
+  - id: release
+    agent: orchestrator-agent
+    skill: workflow-dispatch
+    description: Confirm outputs, update memory, register artifacts, write release notes
+    depends_on: [review]
+    success_criteria: Artifacts registered, memory updated, release notes written
+    max_retries: 1
+    timeout_minutes: 30
